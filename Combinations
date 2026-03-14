@@ -1,0 +1,44 @@
+##Luna Lovegood is organizing a ball for the students and staff at Hogwarts.
+# Since Hogwarts is an equal opportunity employer,
+# Luna wants to set up dances so that everybody can dance with everyone else irrespective of gender,
+# race and position! She also wants to minimize the time spent dancing, so people can socialize after.
+# The dances will be organized in rounds, where pairs can dance with each other for a fixed amount of time.
+# Obviously one person can only dance with one other person in each round. She has a list of attendants (example 1).
+# Write a Python program that generates this pairing for each round, while minimizing the number of rounds.
+# Since Luna does not understand Pythontongue, write the pairings on the console.
+#You may not use the built-in combinations function!
+
+#Example 1 input list: list = ["Harry", "Ginny", "Dobby", "Hagrid"]
+
+#Example 2 output (actual output may differ depending on input, this may or may not be the best solution!):
+#Round 1
+#Harry should dance with Ginny
+#Dobby should dance with Hagrid
+#Round 2
+#Harry should dance with Dobby
+#Ginny should dance with Hagrid
+#Round 3
+#Harry should dance with Hagrid
+#Ginny should dance with Dobby
+
+def org_dance(participants):
+    people = list(participants) #copying to avoid modifying the original list
+    n = len(people)
+    num_of_rounds = n - 1
+
+    for r in range(1, num_of_rounds + 1): #define the total number of rounds (starting from 1 but not from 0)
+        print(f"Round {r}") #labels each round
+
+        #paring people
+        for i in range(n // 2): #taking only a half of th list since we only need to people for a pair
+            person1 = people[i]
+            person2 = people[n-1-i]
+            print(f"{person1} is dancing now with {person2}")
+
+        print()  # empty line
+        #Rotation keeps the index 0 fixed and rotates the others
+        people = [people[0]] + [people[-1]] + people[1:-1]
+    return people
+
+li = ["Olga","Aga","Kuba","Piotrek"]
+org_dance(li)
